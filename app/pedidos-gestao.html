@@ -72,11 +72,14 @@ td.num,th.num{text-align:right;white-space:nowrap}
 .cancelado{opacity:.85} .motivo{white-space:pre-wrap;word-break:break-word}
 .confirma{border:2px solid var(--erro);border-radius:12px;padding:12px;display:grid;gap:10px}
 button.perigo{background:var(--erro)}
+.filtro{display:grid;gap:6px}.chips{display:flex;gap:6px;flex-wrap:wrap}
+button.chip{background:transparent;color:var(--tinta);border:1px solid var(--linha);border-radius:99px;padding:6px 12px;font-size:.9rem}
+button.chip[aria-pressed="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
 </style>
 </head>
 <body>
 <header class="topo"><div class="in"><button type="button" class="voltar" id="voltar" aria-label="Voltar">‹ Voltar</button><img src="../img/logo-rc.png" alt="(RC)" width="76" height="30"><b>Sistema RC · <span>Pedidos</span></b><span class="cresce"></span><a href="pedido.html">Fazer pedido</a><a href="entrar.html">Conta</a></div></header>
 <main id="palco"><p class="dica">Carregando…</p></main>
-<script src="pedidos-gestao.js?v=3"></script>
+<script src="pedidos-gestao.js?v=4"></script>
 </body>
 </html>
