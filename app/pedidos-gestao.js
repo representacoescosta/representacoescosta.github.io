@@ -1,4 +1,4 @@
-/* Sistema RC — Pedidos: gestão e cancelamento (20/11/2026, v1; v2 20/11/2026: pedidos da planilha também — migração 54;
+/* Sistema RC — Pedidos: gestão e cancelamento (20/11/2026, v1; v4 03/12/2026: filtro de representada — migração 63; v2 20/11/2026: pedidos da planilha também — migração 54;
    v3 21/11/2026: alertas de correção — migração 55).
    Regra do Eric (20/11): cancelar sempre com confirmação; o status muda para "cancelado" e quem cancelou fica
    arquivado com a observação do motivo.
@@ -26,6 +26,10 @@
   var SIT_ALERTA = { aberto: "Aberto", corrigido: "Corrigido", ignorado: "Ignorado" };
   var palco = document.getElementById("palco");
   var aberto = null; // id do cartão com a confirmação aberta (Voltar fecha antes de sair)
+  // v4 (03/12/2026, pedido do Eric: "ver pedidos da 4G"; migração 63): filtro de representada. Padrão = todas;
+  // dá para marcar mais de uma. O filtro vai para o servidor (filtra antes do limite de linhas). Fica guardado só nesta aba.
+  var CHAVE_FILTRO = "rc_pedidos_representadas";
+  var filtroReps = lerFiltro();
 
   function el(tag, props) {
     var e = document.createElement(tag), p = props || {};
@@ -48,6 +52,32 @@
   function txt(v) { return v === null || v === undefined ? "" : typeof v === "object" ? String(v.texto || "") : String(v); }
   function msg(m, texto, tipo) { m.textContent = texto || ""; m.className = "msg" + (tipo ? " " + tipo : ""); }
   function token() { try { return sessionStorage.getItem(CHAVE_SESSAO); } catch (e) { return null; } }
+  function lerFiltro() {
+    try { var v = JSON.parse(sessionStorage.getItem(CHAVE_FILTRO) || "[]"); return Array.isArray(v) ? v.filter(function (x) { return UUID.test(x); }).slice(0, 20) : []; }
+    catch (e) { return []; }
+  }
+  function gravarFiltro() { try { sessionStorage.setItem(CHAVE_FILTRO, JSON.stringify(filtroReps)); } catch (e) {} }
+  // Chips de representada: "Todas" + uma por representada (aria-pressed). Tocar numa liga/desliga; "Todas" limpa.
+  function filtroHtml(reps) {
+    var lista = (Array.isArray(reps) ? reps : []).filter(function (x) { return x && UUID.test(x.id || ""); });
+    var ids = lista.map(function (x) { return x.id; });
+    filtroReps = filtroReps.filter(function (id) { return ids.indexOf(id) >= 0; });
+    var todas = !filtroReps.length;
+    function trocar(id) {
+      if (id === null) filtroReps = [];
+      else if (filtroReps.indexOf(id) >= 0) filtroReps = filtroReps.filter(function (x) { return x !== id; });
+      else filtroReps = filtroReps.concat([id]);
+      if (filtroReps.length === ids.length) filtroReps = []; // todas marcadas = Todas
+      gravarFiltro(); carregar();
+    }
+    var chips = el("div", { class: "chips", role: "group", "aria-label": "Filtrar por representada" },
+      el("button", { type: "button", class: "chip", "aria-pressed": todas ? "true" : "false", text: "Todas", onclick: function () { trocar(null); } }));
+    lista.forEach(function (x) {
+      chips.append(el("button", { type: "button", class: "chip", "aria-pressed": filtroReps.indexOf(x.id) >= 0 ? "true" : "false",
+        text: txt(x.nome), onclick: function () { trocar(x.id); } }));
+    });
+    return el("div", { class: "filtro" }, el("span", { class: "dica", text: "Representada (pode marcar mais de uma):" }), chips);
+  }
   function moeda(v) { return v === null || v === undefined ? "—" : Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
   function status(s) { return STATUS[s] || String(s || ""); }
 
@@ -71,7 +101,7 @@
   function carregar(aviso) {
     aberto = null;
     palco.replaceChildren(el("p", { class: "dica", text: "Carregando os pedidos…" }));
-    chamar("pedidos-gestao", {}).then(function (r) {
+    chamar("pedidos-gestao", filtroReps.length ? { representadas: filtroReps } : {}).then(function (r) {
       if (r._http === 401) return semSessao();
       if (r._http === 403) return palco.replaceChildren(el("section", { class: "cartao" }, el("h1", { text: "Só para gestor" }),
         el("p", { text: "Esta tela é de quem pode cancelar pedidos (gestor ou escritório)." })));
@@ -85,6 +115,7 @@
         el("div", { class: "acoes", style: "justify-content:space-between;align-items:center" },
           el("h1", { text: "Pedidos" }), el("button", { type: "button", class: "sec", text: "Atualizar", onclick: function () { carregar(); } })),
         el("p", { class: "dica", text: "Pedidos dos últimos 60 dias que ainda não foram faturados (sistema novo e planilha). Pedido da planilha cancelado aqui vai para a planilha em até 30 minutos." }));
+      topo.append(filtroHtml(r.representadas));
       if (aviso) topo.append(el("p", { class: "msg " + aviso[1], role: "status", text: aviso[0] }));
       palco.replaceChildren(topo);
 
