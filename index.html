@@ -5,27 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Representações Costa · Representação comercial desde 1998</title>
 <meta name="description" content="Representação comercial de alimentos no Rio de Janeiro desde 1998. Laticínios e frios GODAM e carnes do Frigorífico Sabor de Minas para supermercados, redes associativas e atacarejos.">
-<meta property="og:title" content="Representações Costa">
-<meta property="og:description" content="Representação comercial desde 1998 · GODAM e Frigorífico Sabor de Minas no Rio de Janeiro">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://w.behold.so https://www.instagram.com https://*.cdninstagram.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https:; frame-src https://www.youtube-nocookie.com https://www.instagram.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://representacoescosta.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://representacoescosta.com.br/">
+<meta property="og:site_name" content="Representações Costa">
+<meta property="og:title" content="Representações Costa · Representação comercial desde 1998">
+<meta property="og:description" content="Laticínios e frios GODAM e carnes do Frigorífico Sabor de Minas para supermercados, redes associativas e atacarejos do Rio de Janeiro.">
+<meta property="og:image" content="https://representacoescosta.com.br/img/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Costinha, mascote da Representações Costa, acenando ao lado do slogan Representação comercial desde 1998">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FE5000">
-<link rel="icon" href="img/logo-rc.png">
+<link rel="icon" href="img/mascote/costinha-avatar.svg" type="image/svg+xml">
+<link rel="icon" href="img/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Representações Costa","legalName":"Representações Costa Ltda","description":"Representação comercial de alimentos no Rio de Janeiro desde 1998: laticínios e frios GODAM e carnes do Frigorífico Sabor de Minas.","url":"https://representacoescosta.com.br/","logo":"https://representacoescosta.com.br/img/logo-rc.png","image":"https://representacoescosta.com.br/img/compartilhar.png","telephone":"+55 21 99942-6202","email":"representacoescosta@representacoescosta.com.br","foundingDate":"1998","taxID":"02.584.938/0001-21","areaServed":{"@type":"State","name":"Rio de Janeiro"},"address":{"@type":"PostalAddress","streetAddress":"Av. Presidente Castelo Branco, 66, Sala 303, Centro","addressLocality":"Rio Bonito","addressRegion":"RJ","addressCountry":"BR"},"sameAs":["https://www.instagram.com/representacoescostarj/","https://www.facebook.com/representacoescostarj"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
-/* Identidade RC: laranja Pantone 021 C + cinza 60% preto. Fonte arredondada (Nunito) no espírito do logotipo (RC). */
+/* Identidade RC: laranja Pantone 021 C + cinza 60% preto. Títulos em Montserrat 900 (padrão dos posts);
+   texto em Nunito, arredondada, no espírito do logotipo (RC).
+   --laranja-texto: laranja escurecido só para texto pequeno, para ler bem (contraste 4,5:1 ou mais). */
 :root{
   --laranja:#FE5000; --laranja-esc:#D94400; --laranja-claro:#FFF1EA;
   --cinza:#666666; --cinza-claro:#F3F3F3; --linha:#E2E2E2;
-  --tinta:#2B2B2B; --fundo:#FFFFFF; --sup:#FFFFFF; --wa:#1E8E3E;
+  --tinta:#2B2B2B; --fundo:#FFFFFF; --sup:#FFFFFF; --wa:#1A7F37; --laranja-texto:#C24000; --laranja-bt:#C24000;
   --fonte:"Nunito","Arial Rounded MT Bold","Segoe UI",Arial,sans-serif;
+  --titulo:"Montserrat","Nunito","Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --fundo:#1B1B1B; --sup:#242424; --tinta:#F2F2F2; --cinza:#B3B3B3; --cinza-claro:#2A2A2A;
-  --linha:#3A3A3A; --laranja-claro:#3A2216; color-scheme:dark}}
+  --linha:#3A3A3A; --laranja-claro:#3A2216; --laranja-texto:#FF7A3D; color-scheme:dark}}
 :root[data-theme="dark"]{
   --fundo:#1B1B1B; --sup:#242424; --tinta:#F2F2F2; --cinza:#B3B3B3; --cinza-claro:#2A2A2A;
-  --linha:#3A3A3A; --laranja-claro:#3A2216; color-scheme:dark}
+  --linha:#3A3A3A; --laranja-claro:#3A2216; --laranja-texto:#FF7A3D; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--fonte);font-size:17px;line-height:1.6}
@@ -33,44 +52,45 @@ img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
 h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;font-weight:900}
-.olho{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:var(--laranja)}
+h1,h2,.rep h3,.numeros b{font-family:var(--titulo);letter-spacing:-.01em}
 
 /* topo */
 .topo{position:sticky;top:0;z-index:20;background:var(--sup);border-bottom:3px solid var(--laranja)}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.topo .wrap{max-width:1240px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:10px}
+@media (min-width:1101px){.marca{flex:none}}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
 .marca img{height:40px;width:auto}
 .marca span{display:flex;flex-direction:column;line-height:1.05}
-.marca b{font-size:1.15rem;font-weight:900;color:var(--cinza)}
-.marca small{font-size:.72rem;font-weight:700;color:var(--laranja);letter-spacing:.04em}
-.menu{display:flex;gap:22px;font-weight:800;font-size:.95rem}
+.marca b{font-size:1.15rem;font-weight:900;color:var(--cinza);white-space:nowrap}
+.marca small{font-size:.72rem;font-weight:800;color:var(--laranja-texto);letter-spacing:.02em;max-width:240px}
+.menu{display:flex;gap:20px;font-weight:800;font-size:.95rem}
 .menu a{text-decoration:none;color:var(--cinza);white-space:nowrap}
 .menu a:hover,.menu a:focus-visible{color:var(--laranja)}
 /* botão de acesso da equipe (App RC no computador) */
-.area{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:.9rem;text-decoration:none;color:#fff;background:var(--laranja);border-radius:999px;padding:8px 16px}
-.area:hover,.area:focus-visible{background:var(--laranja-esc)}
+.area{flex:none;display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:.9rem;text-decoration:none;color:#fff;background:var(--laranja-bt);border-radius:999px;padding:8px 16px}
+.area:hover,.area:focus-visible{background:#A33600}
 .area:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
 
 /* destaque */
 .destaque{background:var(--laranja);color:#fff;position:relative;overflow:hidden}
 .destaque::after{content:"(RC)";position:absolute;right:-30px;bottom:-70px;font-size:clamp(10rem,26vw,22rem);font-weight:900;color:rgba(255,255,255,.1);line-height:1;pointer-events:none}
 .destaque .wrap{padding-block:64px 72px;position:relative;z-index:1}
-.destaque .olho{color:#fff;opacity:.9}
-.destaque h1{font-size:clamp(2.3rem,5.6vw,4rem);max-width:15ch;margin-top:10px}
-.destaque p{max-width:40em;font-size:1.15rem;margin:18px 0 28px;font-weight:600}
+.destaque h1{font-size:clamp(2.3rem,5.6vw,4rem);max-width:15ch}
+/* texto branco sobre o laranja: grande e em negrito para ler bem */
+.destaque p{max-width:36em;font-size:1.25rem;line-height:1.5;margin:18px 0 28px;font-weight:700}
 .botoes{display:flex;flex-wrap:wrap;gap:12px}
-.bt{display:inline-flex;align-items:center;gap:8px;font-weight:900;text-decoration:none;padding:13px 22px;border-radius:999px;border:2px solid currentColor}
+.bt{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:1.17rem;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid currentColor}
 .bt.cheio{background:#fff;color:var(--laranja);border-color:#fff}
 .bt:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px;max-width:760px}
 .numeros div{border-top:2px solid rgba(255,255,255,.55);padding-top:8px}
-.numeros b{display:block;font-size:1.9rem;font-weight:900;line-height:1.1}
-.numeros span{font-size:.85rem;font-weight:700;opacity:.9}
+.numeros b{display:block;font-size:2rem;font-weight:900;line-height:1.1}
+.numeros span{display:block;font-size:1.17rem;font-weight:800;line-height:1.25;hyphens:auto;overflow-wrap:break-word}
 
 /* seções */
 section{padding-block:64px;scroll-margin-top:72px}
 section.cinza{background:var(--cinza-claro)}
-section h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--cinza);margin:6px 0 14px}
+section h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--cinza);margin:0 0 14px}
 .lead{max-width:62ch;color:var(--cinza);font-size:1.05rem;margin:0}
 
 /* representadas */
@@ -79,27 +99,27 @@ section h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--cinza);margin:6px 0 14
 .rep h3{font-size:1.7rem;color:var(--tinta)}
 .rep p{margin:0;color:var(--cinza)}
 .rep .linha{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--laranja-claro);color:var(--laranja-esc)}
+.chip{font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--laranja-claro);color:#B33B00}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip{color:#FFB38F}}
-.rep a{font-weight:800;color:var(--laranja);text-decoration:none;margin-top:auto}
+.rep a{font-weight:800;color:var(--laranja-texto);text-decoration:none;margin-top:auto}
 
 /* produtos */
 .abas{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
 .aba{font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;padding:9px 16px;border-radius:999px;border:2px solid var(--linha);background:var(--sup);color:var(--cinza)}
-.aba[aria-selected="true"]{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.aba[aria-selected="true"]{background:var(--laranja-bt);border-color:var(--laranja-bt);color:#fff}
 .aba:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .prod{background:var(--sup);border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .prod figure{margin:0;aspect-ratio:4/3;background:var(--laranja-claro);position:relative;display:grid;place-items:center}
 .prod figure img{width:100%;height:100%;object-fit:contain;padding:12px;background:#fff}
-.prod figure .sem{display:none;text-align:center;padding:12px;color:var(--laranja-esc);font-weight:900;font-size:1.05rem;line-height:1.2}
+.prod figure .sem{display:none;text-align:center;padding:12px;color:var(--laranja-texto);font-weight:900;font-size:1.05rem;line-height:1.2}
 .prod figure .sem small{display:block;font-size:.72rem;font-weight:700;opacity:.75;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
 .prod figure.vazia img{display:none}
 .prod figure.vazia .sem{display:block}
 .prod .info{padding:12px 14px 16px}
 .prod h3{font-size:1rem;font-weight:800;color:var(--tinta)}
 .prod p{margin:4px 0 0;font-size:.85rem;color:var(--cinza)}
-.prod .marca-p{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--laranja)}
+.prod .marca-p{font-size:.8rem;font-weight:900;color:var(--laranja-texto)}
 .nota{font-size:.88rem;color:var(--cinza);margin-top:18px}
 
 /* história */
@@ -113,13 +133,17 @@ section h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--cinza);margin:6px 0 14
 
 /* contato */
 .contatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.contatos .largo{grid-column:span 2}
 .contatos div{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px;min-width:0}
-.contatos b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--laranja);font-weight:900}
-.contatos .v{font-weight:800;overflow-wrap:anywhere}
+.contatos b{display:block;font-size:.85rem;color:var(--laranja-texto);font-weight:900}
+.contatos .v{font-weight:800;overflow-wrap:break-word}
 .contatos a.v{text-decoration:none}
 
 /* vídeo */
-.video{margin-top:24px;max-width:860px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.videos figure{margin:0}
+.videos figcaption{font-weight:800;color:var(--tinta);margin-top:10px}
+.video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .video iframe{width:100%;height:100%;border:0;display:block}
 
 /* instagram */
@@ -127,6 +151,12 @@ section h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--cinza);margin:6px 0 14
 .ig-tit{font-size:1.2rem;color:var(--tinta);margin-bottom:14px}
 .ig-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
 .ig-grade .instagram-media{min-width:0!important;width:100%!important;margin:0!important}
+.ig-link{color:var(--laranja-texto);font-weight:800;text-decoration:none}
+/* enquanto o post do Instagram não carrega (ou se não carregar), mostra um cartão no lugar */
+.ig-cartao{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:18px;border:1px solid var(--linha);border-radius:16px;background:var(--sup);color:var(--tinta);text-decoration:none;font-weight:800}
+.ig-cartao img{width:56px;height:auto;flex:none}
+.ig-cartao span{color:var(--laranja-texto)}
+.ig-seguir{margin-top:22px}
 [hidden]{display:none!important}
 
 footer{background:var(--cinza);color:#fff;font-size:.9rem}
@@ -150,31 +180,44 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify
 .ind-lista{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:12px}
 .ind-lista li{background:var(--sup);border:1px solid var(--linha);border-left:6px solid var(--laranja);border-radius:14px;padding:14px 16px;color:var(--cinza)}
 .ind-lista b{display:block;color:var(--tinta);font-weight:900}
-.ind .bt.cheio{background:var(--laranja);color:#fff;border-color:var(--laranja)}
-.ind .bt{color:var(--laranja)}
+.ind .bt.cheio,.ig-seguir .bt.cheio{background:var(--laranja);color:#fff;border-color:var(--laranja)}
+.ind .bt{color:var(--laranja-texto)}
 .ind .bt:focus-visible{outline-color:var(--laranja)}
 .mascote-ind{width:min(300px,100%);height:auto;margin-inline:auto}
-@media (max-width:860px){
+/* menu vira botão abaixo de 1100 px, onde os itens não cabem numa linha */
+@media (max-width:1100px){
   .menu-bt{display:flex}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--sup);border-bottom:3px solid var(--laranja);box-shadow:0 10px 20px rgba(0,0,0,.12)}
   .menu.aberto{display:flex}
   .menu a{padding:14px 20px;border-top:1px solid var(--linha);font-size:1.05rem}
   .topo .wrap{position:relative;gap:10px}
-  .destaque .wrap.com-mascote{grid-template-columns:1fr}
-  .mascote-topo{width:150px;justify-self:end;margin-top:-10px}
+  .marca{flex:0 1 auto;min-width:0}
+}
+@media (max-width:860px){
+  /* no celular o Costinha sobe para o lado do título, dentro da primeira tela */
+  .destaque .wrap{padding-block:28px 48px}
+  .destaque .wrap.com-mascote{grid-template-columns:1fr 110px;gap:0 8px;align-items:start}
+  .destaque .wrap.com-mascote>div{display:contents}
+  .destaque h1,.destaque p,.destaque .numeros{grid-column:1/-1}
+  .destaque .botoes{grid-column:1;grid-row:3;align-self:center}
+  .mascote-topo{grid-column:2;grid-row:3;width:110px;align-self:center;justify-self:end}
   .ind{grid-template-columns:1fr}
   .mascote-ind{width:180px}
   .contato-grid{grid-template-columns:1fr}
   .mascote-contato{width:130px;justify-self:end}
   .hist{grid-template-columns:1fr}
   .contatos{grid-template-columns:1fr}
+  .contatos .largo{grid-column:auto}
+  .videos{grid-template-columns:1fr}
   .numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (min-width:1101px) and (max-width:1260px){.marca small{display:none}.menu{gap:14px;font-size:.9rem}}
 @media (max-width:480px){
   .topo .wrap{gap:8px}
+  .destaque p{font-size:1.17rem}
   .marca{gap:8px;min-width:0}
   .marca img{height:30px}
-  .marca b{font-size:.95rem}
+  .marca b{font-size:.95rem;white-space:normal}
   .marca small{display:none}
   .area{padding:7px 12px;font-size:.85rem}
 }
@@ -207,41 +250,9 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
 </header>
 
 <main id="inicio">
-  <!-- Destaque do Dia Nacional do Supermercado: aparece só em 12/11/2026 (horário de Brasília) -->
-  <section id="dia-supermercado" class="dia-super" hidden aria-labelledby="dia-super-tit">
-    <div class="wrap dia-super-grid">
-      <div class="dia-super-txt">
-        <img class="dia-super-mascote" src="img/mascote/costinha-obrigado.png" alt="Costinha, mascote da Representações Costa, segurando um coração" width="200" height="215">
-        <div class="olho">12 de novembro · Dia Nacional do Supermercado</div>
-        <h2 id="dia-super-tit">Muito obrigado, supermercados do Rio!</h2>
-        <p>A cada supermercado, rede, atacarejo, açougue e parceiro do Rio de Janeiro: obrigado pela confiança. E à GODAM e ao Frigorífico Sabor de Minas, por caminharem com a gente.</p>
-        <p class="nota">A data lembra a regulamentação da atividade supermercadista no Brasil, em 1968, mesmo ano em que nasceu a Associação Brasileira de Supermercados (ABRAS).</p>
-      </div>
-      <video class="dia-super-video" src="video/dia-do-supermercado-2026.mp4" poster="video/dia-do-supermercado-2026-capa.jpg" controls playsinline preload="none" width="540" height="960"></video>
-    </div>
-  </section>
-  <style>
-  .dia-super{background:var(--laranja-claro);border-bottom:3px solid var(--laranja)}
-  .dia-super-grid{display:grid;grid-template-columns:1fr minmax(240px,360px);gap:40px;align-items:center}
-  .dia-super-mascote{width:140px;height:auto;display:block;margin-bottom:8px}
-  .dia-super-video{width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#000;box-shadow:0 12px 30px rgba(0,0,0,.18)}
-  @media (max-width:760px){.dia-super-grid{grid-template-columns:1fr}.dia-super-video{max-width:360px;margin:0 auto}}
-  </style>
-  <script>
-  (function(){
-    try{
-      var hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
-      if(hoje==='2026-11-12'||/[?&]previa=dia-super/.test(location.search)){
-        var s=document.getElementById('dia-supermercado'); if(s) s.hidden=false;
-      }
-    }catch(e){}
-  })();
-  </script>
-
   <div class="destaque">
     <div class="wrap com-mascote">
      <div>
-      <div class="olho">Representação comercial de alimentos · Rio de Janeiro</div>
       <h1>A indústria certa na gôndola do seu mercado</h1>
       <p>Desde 1998 levamos laticínios, frios e carnes de indústrias mineiras aos supermercados, redes associativas e atacarejos do Rio de Janeiro.</p>
       <div class="botoes">
@@ -261,7 +272,6 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
 
   <section id="representadas">
     <div class="wrap">
-      <div class="olho">Representadas</div>
       <h2>Quem representamos</h2>
       <p class="lead">Somos o elo entre a indústria e o varejo: apresentamos o mix, negociamos condições e tiramos o pedido na sua loja.</p>
       <div class="repres">
@@ -283,7 +293,6 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
 
   <section id="produtos" class="cinza">
     <div class="wrap">
-      <div class="olho">Produtos</div>
       <h2>O que levamos ao seu mercado</h2>
       <p class="lead">Conheça o mix. Para preços, condições e disponibilidade, fale com o nosso representante no WhatsApp.</p>
       <div class="abas" role="tablist" aria-label="Linhas de produto"></div>
@@ -295,7 +304,6 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
   <section id="historia">
     <div class="wrap hist">
       <div>
-        <div class="olho">Nossa história</div>
         <h2>Uma empresa de família no ramo de alimentos</h2>
         <p class="lead">A Representações Costa nasceu em 1998, no Rio de Janeiro, a partir da experiência do nosso sócio-fundador, que soma mais de 50 anos no ramo. Até hoje é uma empresa de família, que conhece cada rede, cada loja e cada comprador.</p>
         <p class="citacao">Conhecemos cada rede e cada comprador pelo nome. É assim desde 1998.</p>
@@ -312,7 +320,6 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
   <section id="industrias">
     <div class="wrap ind">
       <div>
-        <div class="olho">Para indústrias</div>
         <h2>Quer vender no Rio de Janeiro?</h2>
         <p class="lead">Procuramos indústrias com linhas complementares às que já representamos, que não concorram com GODAM e Frigorífico Sabor de Minas, como frango congelado e cortes de frango.</p>
         <ul class="ind-lista">
@@ -333,21 +340,26 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
 
   <section id="video" class="cinza">
     <div class="wrap">
-      <div class="olho">Vídeo</div>
       <h2>Requeijão em teste</h2>
-      <p class="lead">Teste de 8 marcas de requeijão cremoso feito pelo canal Marcela Venancio, no YouTube.</p>
-      <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/sNM07noUAVo" title="Teste de 8 marcas de requeijão cremoso — canal Marcela Venancio" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="lead">Dois trechos do teste de requeijão cremoso feito pelo canal Marcela Venancio, no YouTube: a avaliação do requeijão GODAM e a conclusão.</p>
+      <div class="videos">
+        <figure>
+          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/sNM07noUAVo?start=85&amp;end=170&amp;rel=0" title="Avaliação do requeijão GODAM no teste do canal Marcela Venancio" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption>A avaliação do requeijão GODAM</figcaption>
+        </figure>
+        <figure>
+          <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/sNM07noUAVo?start=887&amp;end=1077&amp;rel=0" title="Conclusão do teste de requeijão do canal Marcela Venancio" loading="lazy" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+          <figcaption>A conclusão do teste</figcaption>
+        </figure>
       </div>
-      <p class="nota">Vídeo de <a href="https://www.youtube.com/watch?v=sNM07noUAVo" target="_blank" rel="noopener">Marcela Venancio no YouTube</a>.</p>
+      <p class="nota">Trechos do vídeo de <a href="https://www.youtube.com/watch?v=sNM07noUAVo" target="_blank" rel="noopener">Marcela Venancio no YouTube</a>.</p>
     </div>
   </section>
 
   <section id="instagram" hidden>
     <div class="wrap">
-      <div class="olho">Instagram</div>
       <h2>Acompanhe no Instagram</h2>
-      <p class="lead">Novidades, lançamentos e o dia a dia das nossas representadas. Siga <a href="https://www.instagram.com/representacoescostarj/" target="_blank" rel="noopener" style="color:var(--laranja);font-weight:800;text-decoration:none">@representacoescostarj</a>.</p>
+      <p class="lead">Novidades, lançamentos e o dia a dia das nossas representadas. Siga <a class="ig-link" href="https://www.instagram.com/representacoescostarj/" target="_blank" rel="noopener">@representacoescostarj</a>.</p>
       <div id="ig-feed" class="ig-bloco" hidden>
         <h3 class="ig-tit">Últimos posts</h3>
         <div id="ig-feed-alvo"></div>
@@ -356,12 +368,12 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
         <h3 class="ig-tit">Destaques que recomendamos</h3>
         <div class="ig-grade" id="ig-grade"></div>
       </div>
+      <div class="botoes ig-seguir"><a class="bt cheio" href="https://www.instagram.com/representacoescostarj/" target="_blank" rel="noopener">Seguir @representacoescostarj</a></div>
     </div>
   </section>
 
   <section id="contato" class="cinza">
     <div class="wrap">
-      <div class="olho">Contato</div>
       <div class="contato-grid">
         <div>
           <h2>Fale com a gente</h2>
@@ -371,11 +383,11 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
       </div>
       <div class="contatos">
         <div><b>WhatsApp</b><a class="v" href="https://wa.me/5521999426202" target="_blank" rel="noopener">(21) 99942-6202</a></div>
-        <div><b>E-mail</b><a class="v" href="mailto:representacoescosta@representacoescosta.com.br">representacoescosta@representacoescosta.com.br</a></div>
+        <div class="largo"><b>E-mail</b><a class="v" href="mailto:representacoescosta@representacoescosta.com.br">representacoescosta@representacoescosta.com.br</a></div>
         <div><b>Instagram</b><a class="v" href="https://www.instagram.com/representacoescostarj/" target="_blank" rel="noopener">@representacoescostarj</a></div>
         <div><b>Facebook</b><a class="v" href="https://www.facebook.com/representacoescostarj" target="_blank" rel="noopener">facebook.com/representacoescostarj</a></div>
         <div><b>Escritório Rio de Janeiro</b><span class="v">Rua da Batata, 104, boxes 08 e 10 – Rio de Janeiro – RJ</span></div>
-        <div><b>Sede</b><span class="v">Av. Presidente Castelo Branco, 66 – Sala 303, Centro, Rio Bonito – RJ</span></div>
+        <div class="largo"><b>Sede</b><span class="v">Av. Presidente Castelo Branco, 66 – Sala 303, Centro, Rio Bonito – RJ</span></div>
         <div><b>CNPJ</b><span class="v">02.584.938/0001-21</span></div>
       </div>
     </div>
@@ -392,140 +404,6 @@ img.foto-web{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;object-pos
 
 <a class="wa" href="https://wa.me/5521999426202" target="_blank" rel="noopener" aria-label="Abrir conversa no WhatsApp">WhatsApp</a>
 
-<script>
-/* Catálogo. Para colocar a foto de um produto, salve o arquivo em img/produtos/ com o nome indicado em "foto".
-   Enquanto a foto não existir, o cartão mostra o nome do produto no lugar. */
-const LINHAS = [
-  {id:"queijos", nome:"Queijos", marca:"GODAM", itens:[
-    {n:"Queijo Minas Frescal", d:"500 g e 1 kg", foto:"godam-minas-frescal.jpg"},
-    {n:"Queijo Minas Frescal em pote", d:"500 g · tradicional, Light e Light ZEROLAC", foto:"godam-minas-frescal-pote.jpg"},
-    {n:"Queijo Minas Padrão", d:"200 g, 350 g, 400 g e 450 g · também ZEROLAC Light", foto:"godam-minas-padrao.jpg"},
-    {n:"Queijo Prato", d:"Peça de 400 g", foto:"godam-prato.jpg"},
-    {n:"Queijo Fresco Premium", d:"500 g e 1 kg", foto:"godam-fresco-premium.jpg"},
-    {n:"Queijo Coalho Palito", d:"400 g e ZEROLAC 330 g", foto:"godam-coalho-palito.jpg"}
-  ]},
-  {id:"requeijao", nome:"Requeijão", marca:"GODAM", itens:[
-    {n:"Requeijão Cremoso", d:"200 g e 410 g · tradicional e Light", foto:"godam-requeijao.jpg"},
-    {n:"Requeijão Cremoso ZEROLAC", d:"Light 200 g", foto:"godam-requeijao-zerolac.jpg"},
-    {n:"Requeijão com sabores", d:"Cheddar, Ervas Finas e Gorgonzola · 200 g", foto:"godam-requeijao-sabores.jpg"},
-    {n:"DICAMPI", d:"Mistura de requeijão 200 g, 410 g e 1,8 kg", foto:"dicampi.jpg"}
-  ]},
-  {id:"manteiga-ricota", nome:"Manteiga e ricota", marca:"GODAM", itens:[
-    {n:"Manteiga Primeira Qualidade", d:"Com sal · 200 g e 500 g", foto:"godam-manteiga.jpg"},
-    {n:"Manteiga Extra ZEROLAC", d:"Com sal · 200 g", foto:"godam-manteiga-zerolac.jpg"},
-    {n:"Creme de Ricota", d:"180 g · Tradicional, Light, Peito de Peru, Ervas Finas, Tomate Seco e Alho-poró", foto:"godam-creme-ricota.jpg"}
-  ]},
-  {id:"leite", nome:"Leites", marca:"GODAM", itens:[
-    {n:"Leite UHT Integral", d:"1 L", foto:"godam-leite-integral.jpg"},
-    {n:"Leite UHT Semidesnatado", d:"1 L", foto:"godam-leite-semidesnatado.jpg"},
-    {n:"Leite UHT Desnatado", d:"1 L", foto:"godam-leite-desnatado.jpg"},
-    {n:"Leite em Pó Integral Instantâneo", d:"350 g", foto:"godam-leite-po.jpg"}
-  ]},
-  {id:"carnes", nome:"Carnes", marca:"Sabor de Minas", itens:[
-    {n:"Carcaça bovina", d:"Boi casado", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Remote_Grading_Pilot_for_Beef_%2820231223-USDA-AMS-RDC-0005%29.jpg/500px-Remote_Grading_Pilot_for_Beef_%2820231223-USDA-AMS-RDC-0005%29.jpg"},
-    {n:"Traseiro bovino", d:"Quarto traseiro", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Hindquarter_of_beef.png/500px-Hindquarter_of_beef.png"},
-    {n:"Dianteiro bovino", d:"Quarto dianteiro", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/H%C3%B6grev%2C_r%C3%A5.jpg/500px-H%C3%B6grev%2C_r%C3%A5.jpg"},
-    {n:"Ponta de agulha", d:"Costela bovina", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Costela_bovina.jpg/500px-Costela_bovina.jpg"},
-    {n:"Meia carcaça suína", d:"Resfriada", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/HK_Sai_Ying_Pun_%E8%B1%AC%E8%82%89_Pork_hanging_half_n_half_August_2017_IX1_03.jpg/500px-HK_Sai_Ying_Pun_%E8%B1%AC%E8%82%89_Pork_hanging_half_n_half_August_2017_IX1_03.jpg"}
-  ]},
-  {id:"miudos", nome:"Miúdos", marca:"Sabor de Minas", itens:[
-    {n:"Rabada", d:"Rabo bovino", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Australian_oxtail_%281%29.jpg/500px-Australian_oxtail_%281%29.jpg"},
-    {n:"Língua bovina", d:"", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Brazilian_beef_tongue.jpg/500px-Brazilian_beef_tongue.jpg"},
-    {n:"Bucho", d:"Estômago bovino", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Beef_tripe.jpg/500px-Beef_tripe.jpg"},
-    {n:"Fígado bovino", d:"", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Raw_veal_liver%2C_2010.jpg/500px-Raw_veal_liver%2C_2010.jpg"},
-    {n:"Coração bovino", d:"", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Beef_heart_1.jpg/500px-Beef_heart_1.jpg"},
-    {n:"Mocotó", d:"Bovino", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/%28093947.jpg%29_Carne_P%C3%A9_de_Boi.jpg/500px-%28093947.jpg%29_Carne_P%C3%A9_de_Boi.jpg"},
-    {n:"Fressura (fissura)", d:"Bovina · pulmão, coração e fígado", foto:"https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Com%C3%A9rcio_de_mi%C3%BAdos_bovinos_-_20250524_090916.jpg/500px-Com%C3%A9rcio_de_mi%C3%BAdos_bovinos_-_20250524_090916.jpg"}
-  ]}
-];
-
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
-/* ===== INSTAGRAM =====
-   1) Feed automático: cole em BEHOLD_FEED_ID o "Feed ID" gerado em behold.so depois de conectar o @representacoescostarj.
-   2) Destaques escolhidos: cole em DESTAQUES os links dos posts (ex.: "https://www.instagram.com/p/XXXX/").
-   Enquanto os dois estiverem vazios, a seção fica escondida. */
-const BEHOLD_FEED_ID = "1wIuT9c30U3RoGgbuZAI";
-const DESTAQUES = [
-  "https://www.instagram.com/p/Db0T1AUjdnz/",
-  "https://www.instagram.com/reel/Dej6YJoRE77/",
-  "https://www.instagram.com/p/DdZuSuiCLju/"
-];
-
-(function instagram(){
-  const temFeed = !!BEHOLD_FEED_ID, temDest = DESTAQUES.length > 0;
-  if (!temFeed && !temDest) return;
-  document.getElementById("instagram").hidden = false;
-  document.getElementById("menu-ig").hidden = false;
-  if (temFeed) {
-    document.getElementById("ig-feed").hidden = false;
-    const w = document.createElement("behold-widget");
-    w.setAttribute("feed-id", BEHOLD_FEED_ID);
-    document.getElementById("ig-feed-alvo").appendChild(w);
-    const s = document.createElement("script");
-    s.type = "module"; s.src = "https://w.behold.so/widget.js";
-    document.head.appendChild(s);
-  }
-  if (temDest) {
-    document.getElementById("ig-destaques").hidden = false;
-    document.getElementById("ig-grade").innerHTML = DESTAQUES.map(u => {
-      const link = u.split("?")[0].replace(/\/?$/, "/");
-      return `<blockquote class="instagram-media" data-instgrm-permalink="${esc(link)}?utm_source=ig_embed" data-instgrm-version="14"><a href="${esc(link)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`;
-    }).join("");
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://www.instagram.com/embed.js";
-    document.body.appendChild(s);
-  }
-})();
-
-/* Menu no celular */
-(function(){
-  const bt = document.querySelector(".menu-bt"), nav = document.getElementById("menu-principal");
-  if (!bt || !nav) return;
-  const fechar = () => { nav.classList.remove("aberto"); bt.setAttribute("aria-expanded","false"); bt.setAttribute("aria-label","Abrir menu"); };
-  bt.addEventListener("click", () => {
-    const abrir = !nav.classList.contains("aberto");
-    nav.classList.toggle("aberto", abrir);
-    bt.setAttribute("aria-expanded", String(abrir));
-    bt.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
-  });
-  nav.addEventListener("click", e => { if (e.target.closest("a")) fechar(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
-})();
-
-/* Botão flutuante do WhatsApp: no celular só aparece depois do topo, para não cobrir os números */
-(function(){
-  const wa = document.querySelector(".wa"), topo = document.querySelector(".destaque");
-  if (!wa || !topo || !("IntersectionObserver" in window)) return;
-  const celular = window.matchMedia("(max-width:860px)");
-  new IntersectionObserver(([e]) => {
-    wa.classList.toggle("escondido", celular.matches && e.isIntersecting);
-  }).observe(topo);
-})();
-
-const abas = document.querySelector(".abas");
-const grade = document.getElementById("grade");
-
-function mostrar(id){
-  const linha = LINHAS.find(l => l.id === id);
-  abas.querySelectorAll(".aba").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === id)));
-  grade.innerHTML = linha.itens.map(p => `
-    <article class="prod">
-      <figure>
-        <img src="${/^https?:/.test(p.foto)?p.foto:"img/produtos/"+p.foto}" class="${/^https?:/.test(p.foto)?"foto-web":""}" referrerpolicy="no-referrer" alt="${esc(p.n)}" loading="lazy" onerror="this.parentNode.classList.add('vazia')">
-        <div class="sem">${esc(p.n)}<small>${esc(linha.marca)}</small></div>
-      </figure>
-      <div class="info">
-        <div class="marca-p">${esc(linha.marca)}</div>
-        <h3>${esc(p.n)}</h3>
-        ${p.d ? `<p>${esc(p.d)}</p>` : ""}
-      </div>
-    </article>`).join("");
-}
-
-abas.innerHTML = LINHAS.map(l => `<button class="aba" role="tab" type="button" data-id="${l.id}">${esc(l.nome)}</button>`).join("");
-abas.addEventListener("click", e => { const b = e.target.closest(".aba"); if (b) mostrar(b.dataset.id); });
-mostrar(LINHAS[0].id);
-</script>
+<script src="js/site.js?v=1"></script>
 </body>
 </html>
