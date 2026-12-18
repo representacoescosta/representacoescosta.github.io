@@ -6,9 +6,10 @@
 <!-- Entrada no Sistema RC (06/11/2026): e-mail + senha (+ código de 6 números para quem tem 2 etapas). Toda regra fica na API (api-rc) e no banco.
      v2 (13/11/2026): "Fazer pedido" só aparece com a permissão pedido.criar e "Preços pendentes" só com preco.ajustar (entrar.js v2);
      o acesso continua decidido no servidor.
-     Segurança: só scripts do próprio site; só conversa com a API do Sistema RC; nada é guardado no aparelho. -->
+     Segurança: só scripts do próprio site; só conversa com a API do Sistema RC; a senha nunca é guardada; ao sair, a aba é limpa (entrar.js v3). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fufwenjnnsvxdgnenpch.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<script src="anti-quadro.js?v=1"></script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FE5000">
 <title>Entrar · Sistema RC</title>
@@ -76,6 +77,6 @@ ol{margin:0;padding-left:20px;display:grid;gap:4px}
     <button id="sair" type="button">Sair</button>
   </section>
 </main>
-<script src="entrar.js?v=4"></script>
+<script src="entrar.js?v=5"></script>
 </body>
 </html>

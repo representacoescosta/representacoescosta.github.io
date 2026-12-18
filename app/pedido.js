@@ -637,6 +637,9 @@
 
   /* ---------- fila de envio (sobrevive a fechar a aba; nunca guarda a sessão) ---------- */
   function fila() { return ler(localStorage, CHAVE_FILA, []); }
+  /* Cada pedido da fila e do histórico leva o id de quem o fez (dono): só o dono vê e envia.
+     Pedido antigo, de antes desta marcação, conta como de quem estiver usando. */
+  function meu(x) { return !!x && (!x.dono || (!!MEU_ID && x.dono === MEU_ID)); }
   function enviados() { return ler(localStorage, CHAVE_ENVIADOS, []); }
   function corpoDoPedido(f, repId) {
     var p = { chave: chaveDaRep(repId), representada_id: repId, cliente_id: f.cliente_id, entrega: f.entrega, origem: "formulario",
@@ -653,7 +656,7 @@
     representadasDoPedido().forEach(function (repId) {
       var corpo = corpoDoPedido(F, repId);
       if (!q.some(function (x) { return x.pedido.chave === corpo.chave; }))
-        q.push({ pedido: corpo, grupo: grupo, titulo: nomeRep(repId) + " · " + (cli ? cli.nome_referencia || cli.razao_social : ""), em: new Date().toISOString(), estado: "aguardando" });
+        q.push({ dono: MEU_ID, pedido: corpo, grupo: grupo, titulo: nomeRep(repId) + " · " + (cli ? cli.nome_referencia || cli.razao_social : ""), em: new Date().toISOString(), estado: "aguardando" });
     });
     if (!gravar(localStorage, CHAVE_FILA, q)) { alertaTopo("Não foi possível guardar o pedido neste aparelho. Tente de novo.", "erro"); return; }
     F = rascunhoNovo(); salvarRascunho();
@@ -664,7 +667,7 @@
     enviando = true;
     var q = fila(), i = 0;
     function proximo() {
-      while (i < q.length && q[i].estado !== "aguardando") i++;
+      while (i < q.length && (q[i].estado !== "aguardando" || !meu(q[i]))) i++;
       if (i >= q.length) { enviando = false; mostrarFila(); return Promise.resolve(); }
       var item = q[i];
       return chamar("api-pedidos", "enviar-pedido", { pedido: item.pedido }).then(function (r) {
@@ -673,7 +676,7 @@
         if (r._http === 401) { enviando = false; mostrarFila(); semSessao(); return; }
         if (r.ok) {
           // "aguardando": o status do servidor manda (no reenvio, "ja_recebido" traz o status mas não traz itens_pendentes).
-          var env = enviados(); env.unshift({ numero: r.numero, status: r.status, aguardando: r.status === "aguardando_preco", titulo: item.titulo, grupo: item.grupo || null,
+          var env = enviados(); env.unshift({ dono: item.dono || MEU_ID, numero: r.numero, status: r.status, aguardando: r.status === "aguardando_preco", titulo: item.titulo, grupo: item.grupo || null,
             em: new Date().toISOString(), avisos: (r.avisos || []).slice(0, 5), pendentes: r.itens_pendentes || 0 });
           gravar(localStorage, CHAVE_ENVIADOS, env.slice(0, 30));
           if (k >= 0) atual.splice(k, 1);
@@ -696,17 +699,18 @@
     return e;
   }
   function mostrarFila() {
-    var q = fila(), a = q.filter(function (x) { return x.estado === "aguardando"; }).length, rec = q.length - a;
+    var q = fila().filter(meu), a = q.filter(function (x) { return x.estado === "aguardando"; }).length, rec = q.length - a;
     var f = $("fila");
     f.hidden = !q.length;
     f.textContent = (a ? a + (a === 1 ? " pedido na fila (sobe quando houver internet)" : " pedidos na fila (sobem quando houver internet)") : "") + (a && rec ? " · " : "") + (rec ? rec + " recusado" + (rec > 1 ? "s" : "") : "");
     var qd = $("quadroFila"); if (qd) qd.replaceWith(quadroFila());
   }
   function quadroFila() {
-    var q = fila(), env = enviados().slice(0, 5);
+    var q = fila(), env = enviados().filter(meu).slice(0, 5);
     var c = el("section", { class: "cartao", id: "quadroFila" }, el("h2", { text: "Pedidos deste aparelho" }));
-    if (!q.length && !env.length) { c.hidden = true; return c; }
+    if (!q.some(meu) && !env.length) { c.hidden = true; return c; }
     q.forEach(function (x, n) {
+      if (!meu(x)) return;
       c.append(el("div", { class: "item" }, el("div", { class: "t", text: x.titulo }),
         el("div", { class: "v" }, x.estado === "recusado" ? el("button", { type: "button", class: "lixo", text: "Descartar", onclick: function () {
           if (!confirm("Descartar este pedido recusado? Ele não foi gravado no sistema.")) return;
@@ -719,13 +723,13 @@
         el("div", { class: "v", text: aguardaGestor(x) ? "Aguarda o gestor" : "Recebido" }),
         el("div", { class: "s", text: "Enviado em " + new Date(x.em).toLocaleString("pt-BR") + (x.avisos && x.avisos.length ? " · " + x.avisos.join(" ") : "") })));
     });
-    if (q.some(function (x) { return x.estado === "aguardando"; }))
+    if (q.some(function (x) { return meu(x) && x.estado === "aguardando"; }))
       c.append(el("div", { class: "acoes" }, el("button", { type: "button", class: "sec", text: "Tentar enviar agora", onclick: function () { enviarFila(); } })));
     return c;
   }
   function telaDepoisDoEnvio(grupo) {
     TELA = "enviado";
-    var q = fila().filter(function (x) { return x.grupo === grupo; }), ok = enviados().filter(function (x) { return x.grupo === grupo; });
+    var q = fila().filter(function (x) { return meu(x) && x.grupo === grupo; }), ok = enviados().filter(function (x) { return meu(x) && x.grupo === grupo; });
     var pend = q.filter(function (x) { return x.estado === "aguardando"; }), rec = q.filter(function (x) { return x.estado === "recusado"; });
     var c = el("section", { class: "cartao" });
     c.append(el("h1", { text: rec.length ? "Atenção: pedido recusado" : pend.length ? "Pedido guardado na fila" : ok.length > 1 ? ok.length + " pedidos recebidos" : "Pedido " + ((ok[0] && ok[0].numero) || "") + " recebido" }));
@@ -759,6 +763,9 @@
       if (!s || !s.ok) { if (s && s._http === 0) { var g = ler(sessionStorage, "rc_meu_id_v1", null); MEU_ID = UUID.test(g || "") ? g : null; return iniciarComPacote(null); } return semSessao(); }
       PERFIL = s.perfil; NOME = s.nome || "";
       MEU_ID = UUID.test(s.id || "") ? s.id : null;
+      // outra pessoa entrou nesta aba: a carteira, o rascunho e a lista de usuários guardados eram de quem saiu
+      var antes = ler(sessionStorage, "rc_meu_id_v1", null);
+      if (antes && antes !== MEU_ID) [CHAVE_PACOTE, CHAVE_RASCUNHO, CHAVE_USUARIOS].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) {} });
       if (MEU_ID) gravar(sessionStorage, "rc_meu_id_v1", MEU_ID); else { try { sessionStorage.removeItem("rc_meu_id_v1"); } catch (e) {} }
       PERMISSOES = {};
       if (Array.isArray(s.permissoes)) s.permissoes.forEach(function (c) { if (typeof c === "string" && /^[a-z_]+\.[a-z_]+$/.test(c)) PERMISSOES[c] = 1; });

@@ -24,6 +24,16 @@
   function guardar(t) { try { sessionStorage.setItem(CHAVE, t); } catch (e) {} }
   function lida() { try { return sessionStorage.getItem(CHAVE); } catch (e) { return null; } }
   function esquecer() { try { sessionStorage.removeItem(CHAVE); } catch (e) {} }
+  /* Ao sair ou ao entrar outra pessoa: apaga desta aba tudo o que o Sistema RC guardou (carteira, preços, rascunho,
+     lista de usuários), para o próximo usuário não ver os dados de quem saiu. A fila de pedidos fica no aparelho,
+     marcada com o dono: só o próprio dono vê e envia (pedido.js). */
+  function limparAba() {
+    try {
+      var k = [];
+      for (var i = 0; i < sessionStorage.length; i++) { var n = sessionStorage.key(i); if (n && n.indexOf("rc_") === 0) k.push(n); }
+      k.forEach(function (n) { sessionStorage.removeItem(n); });
+    } catch (e) {}
+  }
   function mostrar(n) { ["passo1", "passo2", "passo3"].forEach(function (p, i) { $(p).hidden = i !== n - 1; }); }
   // Voltar: da etapa do código volta para e-mail e senha; nas outras, volta para o site.
   $("voltar").addEventListener("click", function () {
@@ -40,6 +50,7 @@
   function abrirSessao(t, m) {
     chamar("sessao", { token: t }).then(function (r) {
       if (!r || !r.ok) { esquecer(); mostrarBotoes(null); mostrar(1); return msg($("m1"), m ? (r && r.erro) || "Sessão encerrada. Entre de novo." : "", m ? "erro" : ""); }
+      if (m) limparAba();   // login novo: começa a aba do zero
       guardar(t);
       mostrarBotoes(r.permissoes);
       mostrar(3);
@@ -78,7 +89,7 @@
   });
 
   $("sair").addEventListener("click", function () {
-    var t = lida(); esquecer(); mostrarBotoes(null);
+    var t = lida(); esquecer(); limparAba(); mostrarBotoes(null);
     chamar("sair", { token: t || "" }).then(function () { mostrar(1); msg($("m1"), "Você saiu.", "ok"); });
   });
 
