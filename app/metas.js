@@ -1,6 +1,6 @@
 /* Sistema RC — Metas (20/11/2026, v2: uma representada por vez).
    Meta × faturado em camadas: vendedores → clientes do vendedor → produtos do cliente. Kg ou caixas; Total, PF ou PV.
-   Regras (servidor, rc.api_relatorio_metas, iguais ao App RC): Leite fora; produto inativo sem meta; venda sem meta conta;
+   Regras (servidor, rc.api_relatorio_metas, iguais ao App RC): Leite fora; produto inativo sem meta; venda sem meta conta no vendido, mas sem % (mostra "-", regra de 19/12/2026);
    esperado pela regra 60/40 dos dias úteis até o prazo (próxima sexta ou último dia útil do mês).
    Metas nunca juntam representadas (regra do Eric, 20/11): a análise é sempre de uma representada; sem escolha, o
    servidor abre a primeira que tem meta no mês e devolve a lista para a troca. "Hoje" = último faturamento sem leite.
@@ -47,8 +47,10 @@
     }
     return r;
   }
+  // Regra do Eric (19/12/2026): sem meta não tem % nem cor de "parabéns"; mostra "-".
+  function pctMeta(fat, meta) { return Number(meta) > 0 ? n1(100 * (Number(fat) || 0) / Number(meta)) + "%" : "-"; }
   function classe(fat, esperado) {
-    if (!(esperado > 0)) return fat > 0 ? "v" : "";
+    if (!(esperado > 0)) return "";
     var q = fat / esperado;
     return q >= 1 ? "v" : q >= 0.6 ? "a" : "r";
   }
@@ -125,7 +127,7 @@
 
   function resumo(r) {
     var cal = r.calendario || {}, t = r.total || {}, cx = estado.unidade === "cx", pct = Number(cal.pct_prazo) || 0;
-    var meta = cx ? t.meta_cx : t.meta_kg, fat = cx ? t.faturado_cx : t.faturado_kg, esp = (Number(meta) || 0) * pct;
+    var meta = cx ? t.meta_cx : t.meta_kg, fat = cx ? (t.vendido_cx !== undefined ? t.vendido_cx : t.faturado_cx) : (t.vendido_kg !== undefined ? t.vendido_kg : t.faturado_kg), esp = (Number(meta) || 0) * pct;
     var un = cx ? " cx" : " kg";
     var linha = cal.situacao === "encerrado" ? "Mês encerrado: " + n0(cal.uteis) + " dias úteis."
       : cal.situacao === "futuro" ? "Mês ainda não começou."
@@ -133,11 +135,11 @@
     return el("section", { class: "cartao" },
       el("div", { class: "resumo" },
         el("div", { class: "caixa" }, el("small", { text: "Meta do mês" }), el("b", { text: n0(meta) + un })),
-        el("div", { class: "caixa" }, el("small", { text: "Faturado" }), el("b", { text: n0(fat) + un })),
-        el("div", { class: "caixa" }, el("small", { text: "% da meta" }), el("b", null, el("span", { class: "p " + classe(fat, esp), text: (meta > 0 ? n1(100 * fat / meta) : fat > 0 ? "100,0" : "—") + "%" }))),
+        el("div", { class: "caixa" }, el("small", { text: "Vendido" }), el("b", { text: n0(fat) + un })),
+        el("div", { class: "caixa" }, el("small", { text: "% da meta" }), el("b", null, el("span", { class: "p " + classe(fat, esp), text: pctMeta(fat, meta) }))),
         el("div", { class: "caixa" }, el("small", { text: "Esperado até " + (txt(cal.prazo) || "o prazo") }), el("b", { text: n0(esp) + un })),
         el("div", { class: "caixa" }, el("small", { text: "Falta para o esperado" }), el("b", { text: n0(Math.max(esp - (Number(fat) || 0), 0)) + un }))),
-      el("p", { class: "dica", text: linha + " Leite fica fora das metas; venda sem meta conta no faturado." }));
+      el("p", { class: "dica", text: linha + " Vendido = faturado + pedidos enviados à representada ainda sem nota. Leite fica fora das metas; sem meta aparece \"-\"." }));
   }
 
   function tabela(r) {
@@ -153,11 +155,11 @@
         estado.trilha.push({ nivel: abrir.nivel, filtros: abrir.filtros || {}, nome: nome }); carregar();
       } }) : el("span", { text: nome });
       corpo.append(el("tr", null, el("td", null, tdNome), el("td", { class: "num", text: n0(meta) }), el("td", { class: "num", text: n0(fat) }),
-        el("td", { class: "num" }, el("span", { class: "p " + classe(fat, esp), text: (meta > 0 ? n1(100 * fat / meta) : fat > 0 ? "100,0" : "—") + "%" })),
+        el("td", { class: "num" }, el("span", { class: "p " + classe(fat, esp), text: pctMeta(fat, meta) })),
         el("td", { class: "num", text: n0(esp) }), el("td", { class: "num", text: n0(Math.max(esp - fat, 0)) })));
     });
     var head = el("thead", null, el("tr", null, el("th", { text: NOMES_NIVEL[c.nivel] }), el("th", { class: "num", text: "Meta (" + un + ")" }),
-      el("th", { class: "num", text: "Faturado (" + un + ")" }), el("th", { class: "num", text: "% da meta" }),
+      el("th", { class: "num", text: "Vendido (" + un + ")" }), el("th", { class: "num", text: "% da meta" }),
       el("th", { class: "num", text: "Esperado (" + un + ")" }), el("th", { class: "num", text: "Falta (" + un + ")" })));
     return el("section", { class: "cartao" },
       c.nivel !== "produto" ? el("p", { class: "dica", text: "Toque no nome para abrir a camada de baixo." }) : null,
