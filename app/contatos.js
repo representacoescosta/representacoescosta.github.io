@@ -1,4 +1,4 @@
-/* Sistema RC — Contatos (CRM) (21/12/2026, v1).
+/* Sistema RC — Contatos (CRM) (21/12/2026, v1; v2 22/12/2026: aviso quando o perfil não cadastra contatos).
    Módulo CRM separado dos pedidos: conversa só com a API do CRM (api-crm), com a sessão desta aba (a mesma do "Entrar").
    Busca o cliente ou fornecedor, mostra os contatos com ligar / WhatsApp / e-mail, cadastra e edita contatos
    e monta a lista de contatos por representada, função e cargo. A lista só é montada na tela: nada é enviado.
@@ -187,7 +187,8 @@
       formulario(emp, null, function () { abrirEmpresa(emp, voltar); });
     } }) : null;
     palco.append(el("section", { class: "cartao" },
-      el("h1", { text: emp.nome || emp.razao_social || "" }), el("p", { class: "dica", text: sub }), m, lista, el("div", { class: "acoes" }, novo)));
+      el("h1", { text: emp.nome || emp.razao_social || "" }), el("p", { class: "dica", text: sub }), m, lista,
+      novo ? el("div", { class: "acoes" }, novo) : el("p", { class: "dica", text: "Seu perfil de acesso pode ver os contatos, mas não cadastrar nem editar." })));
     chamar("contatos-empresa", { tipo: emp.tipo === "fornecedor" ? "fornecedor" : "cliente", id: emp.id }).then(function (r) {
       lista.replaceChildren();
       if (!r || !r.ok) { lista.append(el("p", { class: "msg erro", text: erroTexto(r) })); return; }
